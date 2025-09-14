@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dubai Tours by Walid | Private & Small Group</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Handpicked Dubai tours guided by Walid: Old Dubai, Modern Dubai & Burj Khalifa, Abu Dhabi Grand Mosque, Desert Safari. Instant WhatsApp booking." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#12141a;
+      --muted:#9aa3af;
+      --brand:#21c55d; /* accent (WhatsApp-ish) */
+      --text:#e5e7eb;
+      --ring:rgba(33,197,93,.35);
+      --max:1100px;
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:radial-gradient(1200px 800px at 80% -100px, #132, transparent), var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji"; line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin-inline:auto; padding:24px}
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(10px); background:rgba(11,12,16,.6); border-bottom:1px solid rgba(255,255,255,.06); z-index:20}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand .logo{width:34px; height:34px; display:grid; place-items:center; border-radius:9px; background:linear-gradient(135deg,#1f2937,#111827); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+    .nav a.btn{padding:.65rem .95rem; border-radius:12px; background:rgba(255,255,255,.06)}
+    .nav a.btn:hover{background:rgba(255,255,255,.12)}
+    .cta{display:inline-flex; align-items:center; gap:.55rem; padding:.75rem 1rem; border-radius:12px; background:var(--brand); color:#06220f; font-weight:700; box-shadow:0 6px 18px var(--ring)}
+    .cta:hover{transform:translateY(-1px)}
+    .hero{padding:40px 24px 16px}
+    .hero .wrap{max-width:var(--max); margin:auto; display:grid; gap:22px}
+    .hero h1{font-size:clamp(28px, 4vw, 44px); line-height:1.1; margin:0}
+    .muted{color:var(--muted)}
+    .badges{display:flex; flex-wrap:wrap; gap:10px}
+    .badge{border:1px solid rgba(255,255,255,.12); padding:.35rem .6rem; border-radius:999px; font-size:.9rem; background:rgba(255,255,255,.03)}
+    .grid{display:grid; gap:16px}
+    @media(min-width:780px){ .grid{grid-template-columns:repeat(12,1fr)} }
+    .card{grid-column: span 12; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+    @media(min-width:780px){ .card{grid-column: span 6} }
+    .card img{width:100%; height:220px; object-fit:cover; display:block; background:#0f172a}
+    .card .body{padding:16px 16px 18px; display:grid; gap:10px}
+    .card h3{margin:2px 0 0; font-size:1.25rem}
+    .chipbar{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{font-size:.9rem; padding:.25rem .55rem; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted)}
+    .price{font-weight:800; font-size:1.1rem}
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+    button,.ghost,a.ghost{cursor:pointer; border:0}
+    .ghost,a.ghost{background:transparent; border:1px solid rgba(255,255,255,.14); padding:.6rem .8rem; border-radius:10px; color:var(--text)}
+    .ghost:hover{background:rgba(255,255,255,.06)}
+    .solid{background:var(--brand); color:#06220f; font-weight:800; padding:.7rem 1rem; border-radius:10px; box-shadow:0 6px 18px var(--ring)}
+    .solid:hover{transform:translateY(-1px)}
+    .section-title{margin:28px 0 12px; font-size:1.3rem}
+    .footer{margin-top:40px; padding:28px 0 50px; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+    /* Modal */
+    dialog{border:1px solid rgba(255,255,255,.14); background:var(--card); color:var(--text); border-radius:14px; width:min(720px, 96vw); box-shadow:var(--shadow)}
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    .modal-head{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal-body{padding:16px}
+    .close{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.2); padding:.35rem .6rem; border-radius:8px}
+    .kpis{display:flex; gap:16px; flex-wrap:wrap; color:var(--muted)}
+    .kpis div{border:1px dashed rgba(255,255,255,.12); padding:.4rem .6rem; border-radius:8px}
+    /* Contact block */
+    .contact{display:grid; gap:12px; padding:16px; border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01))}
+    .contact small{color:var(--muted)}
+    .contact input,.contact textarea, .contact select{
+      width:100%; padding:.7rem .8rem; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#0f1115; color:var(--text)
+    }
+    .contact-row{display:grid; gap:10px}
+    @media(min-width:720px){ .contact-row{grid-template-columns:1fr 1fr} }
+    .note{font-size:.9rem; color:var(--muted)}
+    /* Utilities */
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">🌴</div>
+        <div>Walid’s Dubai Tours</div>
+      </div>
+      <nav style="display:flex; gap:10px">
+        <a class="btn" href="#tours">Tours</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="cta" id="whatsappTop" href="#" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Private & Small-Group Tours in Dubai</h1>
+      <p class="muted">Licensed guide • Hotel pickup • Flexible timings • English & Arabic</p>
+      <div class="badges">
+        <span class="badge">Instant WhatsApp booking</span>
+        <span class="badge">Cash or card</span>
+        <span class="badge">Family-friendly</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 id="tours" class="section-title">Featured Tours (4)</h2>
+
+    <div class="grid" id="tourGrid">
+      <!-- Tour Card 1 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1600&auto=format&fit=crop" alt="Old Dubai creek and souks">
+        <div class="body">
+          <h3>Old Dubai Heritage Walk</h3>
+          <div class="chipbar">
+            <span class="chip">4 hours</span>
+            <span class="chip">Abra ride</span>
+            <span class="chip">Coffee museum</span>
+          </div>
+          <div class="muted">Al Fahidi • Textile & Spice Souks • Gold Souk</div>
+          <div class="price">From 250 AED / person</div>
+          <div class="btnrow">
+            <button class="ghost" data-modal="m1">Itinerary</button>
+            <a class="solid" data-title="Old Dubai Heritage Walk" data-code="T1" href="#" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </div>
+      </article>
+      <!-- Tour Card 2 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1600&auto=format&fit=crop" alt="Burj Khalifa and Downtown Dubai">
+        <div class="body">
+          <h3>Modern Dubai + Burj Khalifa</h3>
+          <div class="chipbar">
+            <span class="chip">5 hours</span>
+            <span class="chip">Burj Khalifa ticket (optional)</span>
+            <span class="chip">Dubai Marina</span>
+          </div>
+          <div class="muted">Bluewaters • Palm Jumeirah • Downtown</div>
+          <div class="price">From 300 AED / person</div>
+          <div class="btnrow">
+            <button class="ghost" data-modal="m2">Itinerary</button>
+            <a class="solid" data-title="Modern Dubai + Burj Khalifa" data-code="T2" href="#" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </div>
+      </article>
+      <!-- Tour Card 3 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1504610926078-a1611febcad3?q=80&w=1600&auto=format&fit=crop" alt="Desert safari dunes">
+        <div class="body">
+          <h3>Desert Safari (Evening)</h3>
+          <div class="chipbar">
+            <span class="chip">6 hours</span>
+            <span class="chip">Dune bashing</span>
+            <span class="chip">BBQ dinner</span>
+          </div>
+          <div class="muted">Red Dunes • Camel ride • Shows</div>
+          <div class="price">From 180 AED / person</div>
+          <div class="btnrow">
+            <button class="ghost" data-modal="m3">Itinerary</button>
+            <a class="solid" data-title="Desert Safari (Evening)" data-code="T3" href="#" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </div>
+      </article>
+      <!-- Tour Card 4 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=1600&auto=format&fit=crop" alt="Sheikh Zayed Grand Mosque in Abu Dhabi">
+        <div class="body">
+          <h3>Abu Dhabi City Tour</h3>
+          <div class="chipbar">
+            <span class="chip">8 hours</span>
+            <span class="chip">Grand Mosque</span>
+            <span class="chip">Louvre Abu Dhabi (optional)</span>
+          </div>
+          <div class="muted">Corniche • Qasr Al Watan (outside)</div>
+          <div class="price">From 350 AED / person</div>
+          <div class="btnrow">
+            <button class="ghost" data-modal="m4">Itinerary</button>
+            <a class="solid" data-title="Abu Dhabi City Tour" data-code="T4" href="#" rel="noopener">Book on WhatsApp</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Contact / Enquiry -->
+    <h2 id="contact" class="section-title">Quick Enquiry</h2>
+    <div class="contact">
+      <small>Prefer WhatsApp? Use any green button above for a pre-filled message.</small>
+      <div class="contact-row">
+        <label>
+          <span class="sr">Name</span>
+          <input id="name" placeholder="Your name" autocomplete="name">
+        </label>
+        <label>
+          <span class="sr">Phone</span>
+          <input id="phone" placeholder="Phone / WhatsApp" autocomplete="tel">
+        </label>
+      </div>
+      <div class="contact-row">
+        <label>
+          <span class="sr">Tour</span>
+          <select id="tourPick">
+            <option value="General Enquiry">General Enquiry</option>
+            <option>Old Dubai Heritage Walk</option>
+            <option>Modern Dubai + Burj Khalifa</option>
+            <option>Desert Safari (Evening)</option>
+            <option>Abu Dhabi City Tour</option>
+          </select>
+        </label>
+        <label>
+          <span class="sr">Date</span>
+          <input id="date" type="date">
+        </label>
+      </div>
+      <label>
+        <span class="sr">Message</span>
+        <textarea id="msg" rows="4" placeholder="Tell me how many people, preferred time, pickup location…"></textarea>
+      </label>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <a class="cta" id="whatsappForm" href="#">Send via WhatsApp</a>
+        <span class="note">Response usually within minutes (09:00–22:00 Dubai time).</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      © <span id="year"></span> Walid’s Dubai Tours — Licensed guide in Dubai, UAE.
+    </div>
+  </main>
+
+  <!-- Simple itineraries (modals) -->
+  <dialog id="m1">
+    <div class="modal-head">
+      <strong>Old Dubai Heritage Walk — Itinerary</strong>
+      <button class="close" data-close>Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="kpis">
+        <div>Duration: 4h</div><div>Pick-up: Hotel</div><div>Abra ticket included</div>
+      </div>
+      <ol>
+        <li>Al Fahidi Historical Neighborhood</li>
+        <li>Coffee Museum & Cultural talk</li>
+        <li>Abra ride across the Creek</li>
+        <li>Spice & Gold Souks — bargaining tips</li>
+      </ol>
+      <p class="muted">Notes: Modest dress recommended for cultural sites.</p>
+    </div>
+  </dialog>
+
+  <dialog id="m2">
+    <div class="modal-head">
+      <strong>Modern Dubai + Burj Khalifa — Itinerary</strong>
+      <button class="close" data-close>Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="kpis">
+        <div>Duration: 5h</div><div>Palm View</div><div>Optional BK ticket</div>
+      </div>
+      <ol>
+        <li>Bluewaters & Ain Dubai viewpoint</li>
+        <li>Palm Jumeirah & The Pointe</li>
+        <li>Marina walk</li>
+        <li>Downtown & Dubai Mall fountains</li>
+      </ol>
+      <p class="muted">Burj Khalifa tickets can be arranged upon request.</p>
+    </div>
+  </dialog>
+
+  <dialog id="m3">
+    <div class="modal-head">
+      <strong>Desert Safari (Evening) — Itinerary</strong>
+      <button class="close" data-close>Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="kpis">
+        <div>Duration: 6h</div><div>4x4 dunes</div><div>BBQ dinner</div>
+      </div>
+      <ol>
+        <li>Pickup (15:00–15:30)</li>
+        <li>Dune bashing & photo stops</li>
+        <li>Camel ride / Sandboarding</li>
+        <li>BBQ dinner & live shows</li>
+      </ol>
+      <p class="muted">Private vehicle upgrade available.</p>
+    </div>
+  </dialog>
+
+  <dialog id="m4">
+    <div class="modal-head">
+      <strong>Abu Dhabi City Tour — Itinerary</strong>
+      <button class="close" data-close>Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="kpis">
+        <div>Duration: 8h</div><div>Grand Mosque</div><div>Optional Louvre</div>
+      </div>
+      <ol>
+        <li>Sheikh Zayed Grand Mosque (inside)</li>
+        <li>Corniche photo stop</li>
+        <li>Heritage Village</li>
+        <li>Qasr Al Watan (outside) & Louvre (optional)</li>
+      </ol>
+      <p class="muted">Dress code required for Grand Mosque; I’ll guide you.</p>
+    </div>
+  </dialog>
+
+  <script>
+    // === EDIT THIS: put your WhatsApp number with country code (no +) ===
+    const WHATSAPP_NUMBER = "9715XXXXXXXX"; // e.g., 97150XXXXXXX
+
+    // Build WA links
+    function waLink(text){
+      const msg = encodeURIComponent(text);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header WhatsApp
+    const topBtn = document.getElementById('whatsappTop');
+    topBtn.href = waLink("Hi Walid! I'd like to book a tour.");
+
+    // Card WhatsApp buttons
+    document.querySelectorAll('.solid[data-title]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const title = a.dataset.title;
+        const code = a.dataset.code || "T";
+        const text = `Hi Walid! I'm interested in "${title}" (${code}).\nPeople: __\nDate: __\nPickup: __`;
+        window.open(waLink(text), '_blank');
+      });
+    });
+
+    // Form WhatsApp
+    document.getElementById('whatsappForm').addEventListener('click', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim() || "—";
+      const phone = document.getElementById('phone').value.trim() || "—";
+      const tour = document.getElementById('tourPick').value;
+      const date = document.getElementById('date').value || "—";
+      const msg = document.getElementById('msg').value.trim() || "—";
+      const text = `Hi Walid! New enquiry.\nName: ${name}\nPhone: ${phone}\nTour: ${tour}\nDate: ${date}\nDetails: ${msg}`;
+      window.open(waLink(text), '_blank');
+    });
+
+    // Modals
+    document.querySelectorAll('[data-modal]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.getElementById(btn.dataset.modal).showModal();
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach(b=>{
+      b.addEventListener('click', ()=> b.closest('dialog').close());
+    });
+  </script>
+
+  <!-- Basic schema for better SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Walid’s Dubai Tours",
+    "areaServed": "Dubai, UAE",
+    "priceRange": "AED",
+    "makesOffer": [
+      {"@type":"Offer","name":"Old Dubai Heritage Walk","priceCurrency":"AED","price":"250"},
+      {"@type":"Offer","name":"Modern Dubai + Burj Khalifa","priceCurrency":"AED","price":"300"},
+      {"@type":"Offer","name":"Desert Safari (Evening)","priceCurrency":"AED","price":"180"},
+      {"@type":"Offer","name":"Abu Dhabi City Tour","priceCurrency":"AED","price":"350"}
+    ],
+    "url": "https://example.com",
+    "telephone": "+971-5X-XXXXXXX"
+  }
+  </script>
+</body>
+</html>
